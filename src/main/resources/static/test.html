@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>API Test - CareerPilot</title>
+</head>
+
+<body>
+    <h1>CareerPilot API Test</h1>
+
+    <h2>Test Skill Analysis</h2>
+    <button onclick="testAnalysis()">Test Analysis (User ID: 2, Job Role: 1 - Backend Developer)</button>
+    <pre id="result"></pre>
+
+    <h2>Test Job Roles</h2>
+    <button onclick="testJobRoles()">Get All Job Roles</button>
+    <pre id="rolesResult"></pre>
+
+    <h2>Test User Skills</h2>
+    <button onclick="testUserSkills()">Get User Skills (User ID: 2)</button>
+    <pre id="skillsResult"></pre>
+
+    <script>
+        async function testAnalysis() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.textContent = 'Testing...';
+
+            try {
+                const response = await fetch('/api/skills/analyze?userId=2&jobRoleId=1', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                resultDiv.textContent = `Status: ${response.status}\n\n`;
+
+                if (response.ok) {
+                    const data = await response.json();
+                    resultDiv.textContent += JSON.stringify(data, null, 2);
+                } else {
+                    const error = await response.text();
+                    resultDiv.textContent += `Error: ${error}`;
+                }
+            } catch (error) {
+                resultDiv.textContent = `Exception: ${error.message}\n${error.stack}`;
+            }
+        }
+
+        async function testJobRoles() {
+            const resultDiv = document.getElementById('rolesResult');
+            resultDiv.textContent = 'Testing...';
+
+            try {
+                const response = await fetch('/api/jobs');
+                const data = await response.json();
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                resultDiv.textContent = `Error: ${error.message}`;
+            }
+        }
+
+        async function testUserSkills() {
+            const resultDiv = document.getElementById('skillsResult');
+            resultDiv.textContent = 'Testing...';
+
+            try {
+                const response = await fetch('/api/skills/user/2');
+                const data = await response.json();
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                resultDiv.textContent = `Error: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+
+</html>

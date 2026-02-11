@@ -1,0 +1,29 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+/index.html.bak
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# Database files
+*.db
+
+# Eclipse
+.settings/
+.project
+.classpath
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# Visual Studio Code
+.vscode/
+
+# OS produced files
+Thumbs.db
+Desktop.ini
